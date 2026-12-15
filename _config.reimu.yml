@@ -41,7 +41,7 @@ subtitle:
     cursorChar: "|"             # character for cursor
     smartBackspace: false       # only backspace what doesn't match the previous string
 
-banner: "/images/banner.webp" # which means themes/reimu/source/images/banner.webp
+banner: "/images/2.jpg" # which means themes/reimu/source/images/banner.webp
 # You can also write it in the form of the following url
 # banner: "https://example.com"
 
@@ -60,7 +60,7 @@ favicon: "/images/favicon.ico" # which means themes/reimu/source/images/favicon.
 # You can also write it in the form of the following url
 # favicon: "https://example.com"
 
-avatar: "avatar.webp" # which means source/_data/avatar/avatar.webp
+avatar: "1.jpg" # which means source/_data/avatar/avatar.webp
 
 # Control the display of the post cover
 # If not set, the banner image will be displayed by default
@@ -697,8 +697,8 @@ live2d:
 
 # Experimental
 live2d_widgets:
-  enable: false
-  position: left # left or right
+  enable: true
+  position: right # left or right
 
 # Please turn on pjax to use this feature
 player:
