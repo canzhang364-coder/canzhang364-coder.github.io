@@ -39,6 +39,11 @@ collections:
         widget: list
         required: false
 
+      - name: cover
+        label: 文章封面
+        widget: image
+        required: false
+
       - name: body
         label: 正文内容
         widget: richtext
