@@ -1,0 +1,45 @@
+backend:
+  name: github
+  repo: canzhang364-coder/canzhang364-coder.github.io
+  branch: main
+  auth_methods:
+    - token
+
+media_folder: /source/images/uploads
+public_folder: /images/uploads
+
+collections:
+
+  - name: posts
+    label: 博客文章
+    label_singular: 博客文章
+    folder: /source/_posts
+    extension: md
+    format: yaml-frontmatter
+
+    fields:
+
+      - name: title
+        label: 文章标题
+        widget: string
+
+      - name: date
+        label: 发布时间
+        widget: datetime
+        default: '{{now}}'
+        input_timezone: Asia/Shanghai
+
+      - name: categories
+        label: 文章分类
+        widget: list
+        required: false
+
+      - name: tags
+        label: 文章标签
+        widget: list
+        required: false
+
+      - name: body
+        label: 正文内容
+        widget: richtext
+        format: markdown
