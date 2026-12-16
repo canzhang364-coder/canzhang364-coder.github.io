@@ -1,0 +1,18 @@
+<div class="archives-outer-wrap">
+  <h1>全部分类</h1>
+
+  <div class="category-wrap">
+    <% if (site.categories.length) { %>
+      <% site.categories.each((category) => { %>
+        <div class="archives-category-list-item">
+          <a class="archives-category-list-link"
+             href="<%- url_for_lang(category.path) %>">
+            <%= category.name %>（<%= category.length %>）
+          </a>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <p>暂时还没有分类。</p>
+    <% } %>
+  </div>
+</div>

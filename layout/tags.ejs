@@ -1,0 +1,18 @@
+<div class="archives-outer-wrap">
+  <h1>全部标签</h1>
+
+  <div class="tag-wrap">
+    <% if (site.tags.length) { %>
+      <% site.tags.each((tag) => { %>
+        <div class="archives-tag-list-item">
+          <a class="archives-tag-list-link"
+             href="<%- url_for_lang(tag.path) %>">
+            <%= tag.name %>（<%= tag.length %>）
+          </a>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <p>暂时还没有标签，请先给文章添加标签。</p>
+    <% } %>
+  </div>
+</div>
