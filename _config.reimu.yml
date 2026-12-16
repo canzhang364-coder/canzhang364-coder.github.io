@@ -8,7 +8,7 @@ theme_config_check: true
 menu:
   - name: home
     url: /
-    icon: # default use taichi icon, you can use a hexadecimal representation of fontawesome or icon_font, like 'f0c1'
+    icon:
   - name: archives
     url: /archives
     icon:
@@ -17,6 +17,12 @@ menu:
     icon:
   - name: friend
     url: /friend
+    icon:
+  - name: tags
+    url: /tags/
+    icon:
+  - name: categories
+    url: /categories/
     icon:
 
 # friend links
@@ -155,9 +161,9 @@ social:
   # tiktok:
 
 widgets:
-  # - category
+  - category
+  - tagcloud
   # - tag
-  # - tagcloud
   # - archive
   # - recent_posts
 
