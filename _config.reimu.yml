@@ -669,12 +669,27 @@ share:
 
 # a very simple alternative for https://hexo.io/api/injector
 injector:
-  head_begin: # Inject code snippet right after <head>
-  head_end: # Inject code snippet right before </head>
-  body_begin: # Inject code snippet right after <body>
-  body_end: # Inject code snippet right before </body>
-  sidebar_begin: # Inject code snippet right after <aside>
-  sidebar_end: # Inject code snippet right before </aside>
+  head_begin:
+  head_end:
+  body_begin:
+  body_end: |
+    <script src="https://unpkg.com/l2d-widget@0.1.2/dist/index.min.js"></script>
+    <script>
+      L2D_WIDGET.createWidget({
+        model: {
+          path: '/live2d/firefly/firefly.model3.json'
+        },
+        position: 'bottom-right',
+        size: {
+          width: 250,
+          height: 320
+        },
+        primaryColor: '#8176C6'
+      });
+    </script>
+  sidebar_begin:
+  sidebar_end:
+
 
 pjax:
   enable: false
@@ -706,7 +721,7 @@ live2d:
 
 # Experimental
 live2d_widgets:
-  enable: true
+  enable: false
   position: right # left or right
 
 # Please turn on pjax to use this feature
