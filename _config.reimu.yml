@@ -24,9 +24,9 @@ menu:
   - name: categories
     url: /categories/
     icon:
-  - name: 留言板
-    url: /message/
-    icon:
+  # - name: 留言板
+  #   url: /message/
+  #   icon:
 
 # friend links
 friends:
