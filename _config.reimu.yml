@@ -399,7 +399,7 @@ valine:
 # https://waline.js.org/
 # version 2.15.8
 waline:
-  enable: true
+  enable: false
   serverURL: "https://hustcszc-comments.vercel.app"
   # lang: zh-CN # deprecated, use html.lang instead
   locale: {} # https://waline.js.org/guide/features/i18n.html#%E8%87%AA%E5%AE%9A%E4%B9%89%E8%AF%AD%E8%A8%80
