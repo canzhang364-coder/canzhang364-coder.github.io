@@ -161,7 +161,7 @@ social:
   # tiktok:
 
 widgets:
-  - category
+  # - category
   - tagcloud
   # - tag
   # - archive
