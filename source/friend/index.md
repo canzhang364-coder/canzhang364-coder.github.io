@@ -4,6 +4,8 @@ comments: true
 ---
 
 ## 本站信息
+~~~yml
+```yml
 - name: 小醉酩酊
   url: https://hustcszc.cn
   desc: HUST-CS
