@@ -44,6 +44,12 @@ collections:
         widget: image
         required: false
 
+      - name: comments
+        label: 允许评论
+        widget: boolean
+        default: false
+        required: false
+
       - name: body
         label: 正文内容
         widget: richtext

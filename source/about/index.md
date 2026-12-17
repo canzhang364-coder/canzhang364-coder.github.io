@@ -1,7 +1,7 @@
 ---
 title: 关于我
 date: 2026-12-15 20:00:00
-comments: true
+comments: false
 ---
 
 # ✨ 关于我
