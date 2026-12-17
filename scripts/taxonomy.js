@@ -27,12 +27,12 @@ hexo.extend.tag.register('taxonomy_list', function (args) {
             gap: 12px;
             padding: 9px 20px;
             border-radius: 30px;
-            background: rgba(255, 100, 120, 0.12);
-            border: 1px solid rgba(255, 100, 120, 0.3);
-            color: #e85c69 !important;
+            background: var(--red-5);
+            border: 1px solid var(--red-4);
+            color: var(--red-1) !important;
             text-decoration: none !important;
             font-weight: bold;
-            box-shadow: 0 3px 8px rgba(255, 100, 120, 0.12);
+            box-shadow: 0 3px 8px var(--color-red-3-shadow);
             transition: 0.25s;
         }
 
@@ -42,14 +42,14 @@ hexo.extend.tag.register('taxonomy_list', function (args) {
         }
 
         .taxonomy-pill:hover {
-            background: rgba(255, 100, 120, 0.24);
+            background: var(--red-4);
             transform: translateY(-3px);
         }
 
         .taxonomy-pill-count {
             padding: 2px 9px;
             border-radius: 20px;
-            background: rgba(255, 100, 120, 0.18);
+            background: var(--red-4);
             font-size: 13px;
         }
     </style>
