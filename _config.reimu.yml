@@ -691,13 +691,16 @@ injector:
           const width = window.innerWidth < 768 ? 150 : 250;
           const height = window.innerWidth < 768 ? 200 : 320;
 
+          
           const app = new PIXI.Application({
             width: width,
             height: height,
             backgroundAlpha: 0,
-            antialias: true
+            antialias: true,
+            resolution: 2,
+            autoDensity: true
           });
-
+          
           const model = await PIXI.live2d.Live2DModel.from(
             '/live2d/firefly/web.model3.json',
             { ticker: app.ticker }
@@ -714,7 +717,7 @@ injector:
           model.x = width / 2;
           model.y = height;
 
-          app.view.style.cssText = 'position:fixed;right:0;bottom:0;z-index:999;';
+          app.view.style.cssText = `position:fixed;right:0;bottom:0;z-index:999;width:${width}px;height:${height}px;`;
 
           document.body.appendChild(app.view);
         } catch (error) {
