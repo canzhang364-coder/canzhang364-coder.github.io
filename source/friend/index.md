@@ -4,6 +4,10 @@ comments: true
 ---
 
 ## 本站信息
+- name: 小醉酩酊
+  url: https://hustcszc.cn
+  desc: HUST-CS
+  image: https://hustcszc.cn/avatar/1.jpg
 
 ## 申请方法
 - 添加本站后，在本页留言，格式如下
