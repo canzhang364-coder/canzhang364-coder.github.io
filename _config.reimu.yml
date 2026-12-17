@@ -697,7 +697,7 @@ injector:
             height: height,
             backgroundAlpha: 0,
             antialias: true,
-            resolution: 2,
+            resolution: 1,
             autoDensity: true
           });
           
