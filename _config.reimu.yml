@@ -672,7 +672,7 @@ injector:
   head_begin:
   head_end:
   body_begin:
-    body_end: |
+  body_end: |
     <script src="https://cdn.jsdelivr.net/gh/hhjk21/Firefly-Companion-AI-@abc0628e93e845345cded7db5fdf97ee0ae5fa3c/apps/desktop/public/live2dcubismcore.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.3/dist/pixi.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.5.0-beta/dist/cubism4.min.js"></script>
