@@ -677,7 +677,7 @@ injector:
     <script>
       L2D_WIDGET.createWidget({
         model: {
-          path: '/live2d/firefly/firefly.model3.json'
+          path: '/live2d/firefly/web.model3.json'
         },
         position: 'bottom-right',
         size: {
