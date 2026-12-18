@@ -1,84 +1,84 @@
 const { parseDocument } = require('htmlparser2');
 
 const groups = [
-  { id: 'docs', title: '文档资料', ext: 'pdf doc docx odt rtf txt md epub' },
-  { id: 'slides', title: '课件与演示', ext: 'ppt pptx odp' },
-  { id: 'sheets', title: '表格与数据', ext: 'xls xlsx csv ods tsv json' },
-  { id: 'archives', title: '压缩包', ext: 'zip rar 7z tar gz bz2 xz' },
-  { id: 'code', title: '代码文件', ext: 'c h cpp hpp py java cs js ts sql sh bat ipynb' },
-  { id: 'media', title: '音视频', ext: 'mp3 wav flac mp4 webm mkv m4a ogg' },
-  { id: 'other', title: '其他附件与网盘', ext: '' }
+    { id: 'docs', title: '文档资料', ext: 'pdf doc docx odt rtf txt md epub' },
+    { id: 'slides', title: '课件与演示', ext: 'ppt pptx odp' },
+    { id: 'sheets', title: '表格与数据', ext: 'xls xlsx csv ods tsv json' },
+    { id: 'archives', title: '压缩包', ext: 'zip rar 7z tar gz bz2 xz' },
+    { id: 'code', title: '代码文件', ext: 'c h cpp hpp py java cs js ts sql sh bat ipynb' },
+    { id: 'media', title: '音视频', ext: 'mp3 wav flac mp4 webm mkv m4a ogg' },
+    { id: 'other', title: '其他附件与网盘', ext: '' }
 ];
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;'
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
 }[ch]));
 
 const decode = value => {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
 };
 
 const safeURL = (value, base) => {
-  try {
-    const url = new URL(value, base);
+    try {
+        const url = new URL(value, base);
 
-    return /^https?:$/.test(url.protocol)
-      && !url.username
-      && !url.password
-      ? url : null;
-  } catch {
-    return null;
-  }
+        return /^https?:$/.test(url.protocol)
+            && !url.username
+            && !url.password
+            ? url : null;
+    } catch {
+        return null;
+    }
 };
 
 const dateText = date => {
-  if (!date) return '';
+    if (!date) return '';
 
-  if (typeof date.format === 'function') {
-    return date.format('YYYY-MM-DD');
-  }
+    if (typeof date.format === 'function') {
+        return date.format('YYYY-MM-DD');
+    }
 
-  const d = new Date(date);
+    const d = new Date(date);
 
-  return Number.isNaN(d.getTime())
-    ? ''
-    : d.toISOString().slice(0, 10);
+    return Number.isNaN(d.getTime())
+        ? ''
+        : d.toISOString().slice(0, 10);
 };
 
 const getText = node => node.type === 'text'
-  ? node.data
-  : (node.children || []).map(getText).join('');
+    ? node.data
+    : (node.children || []).map(getText).join('');
 
 const getGroup = ext =>
-  groups.find(group =>
-    ext && group.ext.split(' ').includes(ext)
-  ) || groups.at(-1);
+    groups.find(group =>
+        ext && group.ext.split(' ').includes(ext)
+    ) || groups.at(-1);
 
 function* links(node) {
-  if ([
-    'pre',
-    'code',
-    'script',
-    'style',
-    'template',
-    'noscript'
-  ].includes(node.name)) return;
+    if ([
+        'pre',
+        'code',
+        'script',
+        'style',
+        'template',
+        'noscript'
+    ].includes(node.name)) return;
 
-  if (node.name === 'a' && node.attribs?.href) {
-    yield node;
-  }
+    if (node.name === 'a' && node.attribs?.href) {
+        yield node;
+    }
 
-  for (const child of node.children || []) {
-    yield* links(child);
-  }
+    for (const child of node.children || []) {
+        yield* links(child);
+    }
 }
 
 const style = `
@@ -272,168 +272,236 @@ const style = `
 /* 自动生成资料库 */
 
 hexo.extend.generator.register(
-  'resource_library',
-  function (locals) {
+    'resource_library',
+    function (locals) {
 
-    const siteURL = new URL(hexo.config.url);
-    const files = new Map();
+        const siteURL = new URL(hexo.config.url);
+        const files = new Map();
 
-    let latestDate = null;
+        let latestDate = null;
 
-    /* 遍历所有已发布文章 */
+        /* 遍历所有已发布文章 */
 
-    locals.posts.each(post => {
+        locals.posts.each(post => {
 
-      if (
-        post.published === false ||
-        post.resources === false
-      ) return;
+            if (
+                post.published === false ||
+                post.resources === false
+            ) return;
 
-      const postURL = safeURL(
-        post.permalink || post.path,
-        siteURL
-      );
+            const postURL = safeURL(
+                post.permalink || post.path,
+                siteURL
+            );
 
-      if (!postURL) return;
+            if (!postURL) return;
 
-      if (
-        post.date &&
-        (!latestDate || +post.date > +latestDate)
-      ) {
-        latestDate = post.date;
-      }
+            if (
+                post.date &&
+                (!latestDate || +post.date > +latestDate)
+            ) {
+                latestDate = post.date;
+            }
 
-      const doc = parseDocument(
-        String(post.content || '')
-      );
+            const doc = parseDocument(
+                String(post.content || '')
+            );
 
-      /* 提取附件链接 */
+            /* 提取附件链接 */
 
-      for (const link of links(doc)) {
+            for (const link of links(doc)) {
 
-        const attrs = link.attribs;
-        const href = attrs.href.trim();
+                const attrs = link.attribs;
+                const href = attrs.href.trim();
 
-        if (!href || href.startsWith('#')) continue;
+                if (!href || href.startsWith('#')) continue;
 
-        const url = safeURL(href, postURL);
+                const url = safeURL(href, postURL);
 
-        if (!url) continue;
+                if (!url) continue;
 
-        const pathname = decode(url.pathname);
-        const basename = pathname.split('/').pop();
+                const pathname = decode(url.pathname);
+                const basename = pathname.split('/').pop();
 
-        const ext = (
-          basename.match(/\.([a-zA-Z0-9]+)$/)?.[1]
-          || ''
-        ).toLowerCase();
+                const ext = (
+                    basename.match(/\.([a-zA-Z0-9]+)$/)?.[1]
+                    || ''
+                ).toLowerCase();
 
-        const group = getGroup(ext);
+                const group = getGroup(ext);
 
-        const localFile =
-          url.origin === siteURL.origin &&
-          pathname.startsWith('/files/');
+                const localFile =
+                    url.origin === siteURL.origin &&
+                    pathname.startsWith('/files/');
 
-        const explicit =
-          Object.hasOwn(attrs, 'data-resource') ||
-          Object.hasOwn(attrs, 'download');
+                const explicit =
+                    Object.hasOwn(attrs, 'data-resource') ||
+                    Object.hasOwn(attrs, 'download');
 
-        /* 排除普通网页和图片链接 */
+                /* 排除普通网页和图片链接 */
 
-        if (
-          !localFile &&
-          !explicit &&
-          group.id === 'other'
-        ) continue;
+                if (
+                    !localFile &&
+                    !explicit &&
+                    group.id === 'other'
+                ) continue;
 
-        if (
-          localFile &&
-          pathname.endsWith('/')
-        ) continue;
+                if (
+                    localFile &&
+                    pathname.endsWith('/')
+                ) continue;
 
-        /* 文件去重 */
+                /* 文件去重 */
 
-        if (
-          group.id !== 'other' ||
-          localFile
-        ) {
-          url.hash = '';
-        }
+                if (
+                    group.id !== 'other' ||
+                    localFile
+                ) {
+                    url.hash = '';
+                }
 
-        const key = url.href;
+                if (localFile) {
+                    url.search = '';
+                    url.pathname = pathname
+                        .split('/')
+                        .map(encodeURIComponent)
+                        .join('/');
+                }
 
-        const caption = getText(link)
-          .replace(/\s+/g, ' ')
-          .trim();
+                const key = url.href;
 
-        const name =
-          attrs.download ||
-          (basename && ext ? basename : caption) ||
-          basename ||
-          url.hostname;
+                const caption = getText(link)
+                    .replace(/\s+/g, ' ')
+                    .trim();
 
-        if (!files.has(key)) {
+                const name =
+                    attrs.download ||
+                    (basename && ext ? basename : caption) ||
+                    basename ||
+                    url.hostname;
 
-          files.set(key, {
-            name,
-            url: key,
-            ext: ext || '链接',
-            group: group.id,
-            local: url.origin === siteURL.origin,
-            sources: new Map()
-          });
+                if (!files.has(key)) {
 
-        }
+                    files.set(key, {
+                        name,
+                        url: key,
+                        ext: ext || '链接',
+                        group: group.id,
+                        local: url.origin === siteURL.origin,
+                        sources: new Map()
+                    });
 
-        /* 记录所有文章来源 */
+                }
 
-        files.get(key).sources.set(postURL.href, {
-          title: post.title || '未命名文章',
-          url: postURL.href,
-          date: dateText(post.date)
+                /* 记录所有文章来源 */
+
+                files.get(key).sources.set(postURL.href, {
+                    title: post.title || '未命名文章',
+                    url: postURL.href,
+                    date: dateText(post.date)
+                });
+
+            }
+
         });
 
-      }
+        // 自动扫描独立上传的资料
+        const fs = require('node:fs');
+        const path = require('node:path');
 
-    });
+        const root = path.join(
+            hexo.source_dir, 'files', 'standalone'
+        );
 
-    const resources = [...files.values()];
+        function scanStandalone(dir) {
+            if (!fs.existsSync(dir)) return;
 
-    /* 按发布日期排序 */
+            for (const entry of fs.readdirSync(dir, {
+                withFileTypes: true
+            })) {
 
-    for (const item of resources) {
+                if (
+                    entry.name.startsWith('.') ||
+                    ['thumbs.db', 'desktop.ini'].includes(
+                        entry.name.toLowerCase()
+                    )
+                ) continue;
 
-      item.sources = [...item.sources.values()]
-        .sort((a, b) => b.date.localeCompare(a.date));
+                const fullPath = path.join(dir, entry.name);
 
-    }
+                if (entry.isDirectory()) {
+                    scanStandalone(fullPath);
+                    continue;
+                }
 
-    resources.sort((a, b) =>
-      (b.sources[0]?.date || '')
-        .localeCompare(a.sources[0]?.date || '') ||
-      a.name.localeCompare(b.name, 'zh-CN')
-    );
+                if (!entry.isFile()) continue;
 
-    /* 按文件类型分类 */
+                const ext = path.extname(entry.name)
+                    .slice(1)
+                    .toLowerCase();
 
-    const available = groups.map(group => ({
-      ...group,
+                const relative = path.relative(root, fullPath)
+                    .split(path.sep)
+                    .map(encodeURIComponent)
+                    .join('/');
 
-      items: resources.filter(
-        item => item.group === group.id
-      )
+                const url = new URL(
+                    '/files/standalone/' + relative,
+                    siteURL
+                ).href;
 
-    })).filter(group => group.items.length);
+                if (!files.has(url)) {
+                    files.set(url, {
+                        name: entry.name,
+                        url,
+                        ext: ext || '文件',
+                        group: getGroup(ext).id,
+                        local: true,
+                        sources: new Map()
+                    });
+                }
+            }
+        }
 
-    const totalPosts = new Set(
-      resources.flatMap(
-        item => item.sources.map(source => source.url)
-      )
-    ).size;
+        scanStandalone(root);
 
-    /* 生成文件卡片 */
+        const resources = [...files.values()];
 
-    const sections = available.map(group => `
+        /* 按发布日期排序 */
+
+        for (const item of resources) {
+
+            item.sources = [...item.sources.values()]
+                .sort((a, b) => b.date.localeCompare(a.date));
+
+        }
+
+        resources.sort((a, b) =>
+            (b.sources[0]?.date || '')
+                .localeCompare(a.sources[0]?.date || '') ||
+            a.name.localeCompare(b.name, 'zh-CN')
+        );
+
+        /* 按文件类型分类 */
+
+        const available = groups.map(group => ({
+            ...group,
+
+            items: resources.filter(
+                item => item.group === group.id
+            )
+
+        })).filter(group => group.items.length);
+
+        const totalPosts = new Set(
+            resources.flatMap(
+                item => item.sources.map(source => source.url)
+            )
+        ).size;
+
+        /* 生成文件卡片 */
+
+        const sections = available.map(group => `
       <section>
 
         <h2 id="rl-${group.id}" class="rl-heading">
@@ -467,7 +535,7 @@ hexo.extend.generator.register(
               <div class="rl-source">
 
                 <span class="rl-source-label">
-                  文章来源
+                  ${item.sources.length ? '文章来源' : '独立上传'}
                 </span>
 
                 ${item.sources.map(source => `
@@ -492,12 +560,12 @@ hexo.extend.generator.register(
                 class="rl-action"
                 href="${escape(item.url)}"
                 ${item.local
-                  ? 'download'
-                  : 'target="_blank" rel="noopener noreferrer"'}
+                ? 'download'
+                : 'target="_blank" rel="noopener noreferrer"'}
               >
                 ${item.local
-                  ? '下载文件'
-                  : '打开附件'}
+                ? '下载文件'
+                : '打开附件'}
               </a>
 
             </div>
@@ -510,9 +578,9 @@ hexo.extend.generator.register(
 
     `).join('');
 
-    /* 生成资料库页面 */
+        /* 生成资料库页面 */
 
-    const content = `
+        const content = `
 
       ${style}
 
@@ -520,73 +588,74 @@ hexo.extend.generator.register(
 
         <p class="rl-summary">
           共 ${resources.length} 份资料，
-          来自 ${totalPosts} 篇文章。
+          关联 ${totalPosts} 篇文章，
+          独立资料 ${resources.filter(item => !item.sources.length).length} 份。
           点击文章来源可查看完整正文。
         </p>
 
         ${available.length
 
-          ? '<div class="rl-index">' +
+                ? '<div class="rl-index">' +
 
-            available.map(group =>
+                available.map(group =>
 
-              '<a href="#rl-' +
-              group.id + '">' +
-              group.title + ' ' +
-              group.items.length +
-              '</a>'
+                    '<a href="#rl-' +
+                    group.id + '">' +
+                    group.title + ' ' +
+                    group.items.length +
+                    '</a>'
 
-            ).join('') +
+                ).join('') +
 
-            '</div>' + sections
+                '</div>' + sections
 
-          : '<div class="rl-empty">暂无可下载资料。文章添加附件后，这里会自动更新。</div>'
+                : '<div class="rl-empty">暂无可下载资料。文章添加附件后，这里会自动更新。</div>'
 
-        }
+            }
 
       </div>
 
     `;
 
-    const date = latestDate || new Date();
+        const date = latestDate || new Date();
 
-    return {
+        return {
 
-      path: 'resources/index.html',
+            path: 'resources/index.html',
 
-      layout: ['page', 'post', 'index'],
+            layout: ['page', 'post', 'index'],
 
-      data: {
+            data: {
 
-        title: '资料库',
-        slug: 'resources',
-        layout: 'page',
-        __page: true,
+                title: '资料库',
+                slug: 'resources',
+                layout: 'page',
+                __page: true,
 
-        path: 'resources/index.html',
+                path: 'resources/index.html',
 
-        permalink: new URL(
-          '/resources/',
-          siteURL
-        ).href,
+                permalink: new URL(
+                    '/resources/',
+                    siteURL
+                ).href,
 
-        date,
-        updated: date,
-        content,
-        excerpt: '',
-        lang: hexo.config.language,
+                date,
+                updated: date,
+                content,
+                excerpt: '',
+                lang: hexo.config.language,
 
-        comments: false,
-        copyright: false,
-        sponsor: false,
-        outdated: false,
+                comments: false,
+                copyright: false,
+                sponsor: false,
+                outdated: false,
 
-        categories: [],
-        tags: []
+                categories: [],
+                tags: []
 
-      }
+            }
 
-    };
+        };
 
-  }
+    }
 );

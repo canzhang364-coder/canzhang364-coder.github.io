@@ -8,6 +8,13 @@ backend:
 media_folder: /source/images/uploads
 public_folder: /images/uploads
 
+asset_collections:
+  - name: standalone_resources
+    label: 独立资料
+    icon: description
+    media_folder: /source/files/standalone
+    public_folder: /files/standalone
+
 collections:
 
   - name: posts
