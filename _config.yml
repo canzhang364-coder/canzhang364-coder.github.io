@@ -5,7 +5,10 @@
 # Site
 title: 欢迎
 subtitle: 当你有机会做出选择时，不要让自己后悔
-description: "华中科技大学<br>计算机科学与技术学院<br>佛系，宅男"
+description: |-
+  华中科技大学
+  计算机科学与技术学院
+  佛系，宅男
 keywords:
 author: 小醉酩酊
 language: zh-CN

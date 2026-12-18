@@ -670,14 +670,147 @@ share:
 # a very simple alternative for https://hexo.io/api/injector
 injector:
   head_begin:
-  head_end: |
+   head_end: |
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preload" as="image" href="/live2d/firefly/Textures_0_0.webp">
     <style>
+      /* 星空紫主题配色 */
+      :root {
+        --star-primary: #6357AE;
+        --star-secondary: #8176C6;
+        --star-light: #A79BE0;
+        --star-pale: #C9C2ED;
+        --star-code-bg: #F7F5FC;
+        --star-code-nav: #EDE9FA;
+        --star-code-text: #443B85;
+        --star-code-key: #6357AE;
+        --star-code-comment: #9188B3;
+        --star-shadow: rgba(129, 118, 198, 0.18);
+        --star-page-bg: #F3F0F9;
+      }
+
+      /* 深色模式适配 */
+      [data-theme="dark"] {
+        --star-primary: #8176C6;
+        --star-secondary: #A79BE0;
+        --star-light: #BDB2F0;
+        --star-pale: #D8CFF8;
+        --star-code-bg: #211D30;
+        --star-code-nav: #302842;
+        --star-code-text: #D8D0F2;
+        --star-code-key: #B7A6F4;
+        --star-code-comment: #9389AE;
+        --star-shadow: rgba(129, 118, 198, 0.20);
+        --star-page-bg: #211E2A;
+      }
+
+      /* 个人介绍 */
       .sidebar-description {
         font-size: 12px !important;
-        line-height: 1.7 !important;
+        line-height: 1.8 !important;
+        text-align: center;
+        white-space: pre-line;
       }
+
+      /* 页面背景 */
+      body, #wrap {
+        background-color: var(--star-page-bg);
+      }
+
+      /* 代码框背景及阴影 */
+      .article-entry .highlight {
+        --highlight-background: var(--star-code-bg);
+        --highlight-nav: var(--star-code-nav);
+        --highlight-foreground: var(--star-code-text);
+        --highlight-comment: var(--star-code-comment);
+        --highlight-aqua: var(--star-code-key);
+        --highlight-blue: var(--star-code-text);
+        --highlight-scrollbar: var(--star-pale);
+        border-radius: 14px;
+        box-shadow: 0 5px 20px var(--star-shadow);
+      }
+
+      .article-entry .highlight:hover {
+        box-shadow: 0 6px 24px var(--star-shadow);
+      }
+
+      /* 代码框顶部渐变 */
+      .article-entry .code-figcaption {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--star-code-nav) 20%,
+          var(--star-code-nav) 80%,
+          transparent
+        );
+      }
+
+      /* 左上角三个紫色圆点 */
+      .code-decoration::after {
+        background: var(--star-primary);
+        box-shadow:
+          20px 0 var(--star-secondary),
+          40px 0 var(--star-pale);
+      }
+
+      /* YAML代码专属配色 */
+      .article-entry .highlight.yml .attr,
+      .article-entry .highlight.yaml .attr {
+        color: var(--star-code-key);
+      }
+
+      .article-entry .highlight.yml .bullet,
+      .article-entry .highlight.yaml .bullet {
+        color: var(--star-secondary);
+      }
+
+      /* 代码行号 */
+      .article-entry .highlight .gutter pre {
+        color: var(--star-code-comment);
+      }
+
+      /* 二级标题渐变下划线 */
+      .article-entry h2::after {
+        background: linear-gradient(
+          90deg,
+          var(--star-primary),
+          var(--star-light)
+        );
+        box-shadow: 0 2px 8px var(--star-shadow);
+      }
+
+      /* 侧边栏卡片柔光 */
+      .sidebar-wrap {
+        box-shadow: 0 4px 24px var(--star-shadow);
+      }
+
+      /* 侧边栏导航按钮圆角 */
+      .sidebar-menu-link-wrap {
+        border-radius: 12px;
+        box-shadow: 0 2px 8px var(--star-shadow);
+      }
+
+      /* 侧边栏选中按钮渐变 */
+      .sidebar-menu-link-wrap.link-active {
+        background: linear-gradient(
+          110deg,
+          var(--star-primary),
+          var(--star-secondary)
+        );
+        box-shadow: 0 3px 14px var(--star-shadow);
+        opacity: 1;
+      }
+
+      /* 鼠标悬停效果 */
+      .sidebar-menu-link-wrap:hover {
+        box-shadow: 0 4px 16px var(--star-shadow);
+      }
+
+      /* 正文卡片柔光 */
+      .article-inner {
+        box-shadow: 0 4px 24px var(--star-shadow);
+      }
+    </style>
     </style>
   body_begin:
   body_end: |
