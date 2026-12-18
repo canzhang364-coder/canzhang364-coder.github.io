@@ -1,12 +1,117 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>个人博客管理后台</title>
 </head>
+
 <body>
+
+    <script>
+        window.CMS_MANUAL_INIT = true;
+    </script>
+
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+
+    <script>
+
+        // 防止文件名称中的特殊字符影响网页
+        const escapeHTML = value => String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        const unescapeHTML = value => String(value ?? '')
+            .replace(/&(amp|lt|gt|quot|#39);/g, (_, key) => ({
+                amp: '&',
+                lt: '<',
+                gt: '>',
+                quot: '"',
+                '#39': "'"
+            }[key]));
+
+        // 自动获取文件名称
+        function getFileName(file) {
+            const name = file
+                .split(/[?#]/)[0]
+                .split('/')
+                .pop();
+
+            try {
+                return decodeURIComponent(name);
+            } catch {
+                return name;
+            }
+        }
+
+        // 生成文章中的附件链接
+        function createAttachment(data = {}) {
+            const file = String(data.file || '');
+
+            const title =
+                String(data.text || '').trim() ||
+                getFileName(file) ||
+                '下载附件';
+
+            return `<a href="${escapeHTML(file)}" data-resource>${escapeHTML(title)}</a>`;
+        }
+
+        // 注册附件上传组件
+        CMS.registerEditorComponent({
+
+            id: 'resource-file',
+
+            label: '插入附件',
+
+            icon: 'attach_file',
+
+            trigger: 'button',
+
+            fields: [
+
+                {
+                    name: 'file',
+                    label: '选择或上传文件',
+                    widget: 'file',
+                    required: true,
+                    multiple: false,
+
+                    // GitHub 仓库中的实际存储位置
+                    media_folder: '/source/files',
+
+                    // 网站中的访问路径
+                    public_folder: '/files'
+                },
+
+                {
+                    name: 'text',
+                    label: '显示名称（留空则使用原文件名）',
+                    widget: 'string',
+                    required: false
+                }
+
+            ],
+
+            pattern: /<a href="([^"]*)" data-resource>([^\n]*?)<\/a>/,
+
+            fromBlock: match => ({
+                file: unescapeHTML(match[1]),
+                text: unescapeHTML(match[2])
+            }),
+
+            toBlock: createAttachment,
+
+            toPreview: createAttachment
+
+        });
+
+        CMS.init();
+
+    </script>
+
 </body>
 </html>

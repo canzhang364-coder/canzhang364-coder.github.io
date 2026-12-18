@@ -27,6 +27,9 @@ menu:
   # - name: 留言板
   #   url: /message/
   #   icon:
+  - name: 资料库
+    url: /resources/
+    icon:
 
 # friend links
 friends:
