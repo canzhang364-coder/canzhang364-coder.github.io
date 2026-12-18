@@ -1,0 +1,259 @@
+/* ==============================
+   星空紫 · 通用文章排版组件
+   ============================== */
+
+:root {
+  --sc-accent: #8176c6;
+  --sc-text: #443b85;
+  --sc-bg: #f6f3fc;
+  --sc-border: #e2dcf4;
+  --sc-shadow: 0 5px 20px rgba(129,118,198,.18);
+}
+
+:root[data-theme="dark"] {
+  --sc-accent: #a79be0;
+  --sc-text: #d8cff8;
+  --sc-bg: #282338;
+  --sc-border: #443b5c;
+  --sc-shadow: 0 5px 20px rgba(129,118,198,.18);
+}
+
+/* ==============================
+   1. 提示框、注意框、备注框
+   ============================== */
+
+.article-entry .custom-block {
+  margin: 24px 0;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--sc-border);
+  border-left: 4px solid var(--box-accent);
+  background: color-mix(
+    in srgb,
+    var(--color-wrap) 92%,
+    var(--box-accent)
+  );
+  color: var(--color-default);
+  box-shadow: var(--sc-shadow);
+}
+
+.article-entry .custom-block.info {
+  --box-accent: #718fce;
+}
+
+.article-entry .custom-block.tip {
+  --box-accent: #69ae98;
+}
+
+.article-entry .custom-block.warning {
+  --box-accent: #cfa259;
+}
+
+.article-entry .custom-block.danger {
+  --box-accent: #d78299;
+}
+
+.article-entry .custom-block.important {
+  --box-accent: var(--sc-accent);
+}
+
+.article-entry .custom-block-title {
+  color: var(--box-accent);
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* ==============================
+   2. 折叠内容
+   ============================== */
+
+.article-entry details.custom-block {
+  --box-accent: var(--sc-accent);
+}
+
+.article-entry details summary {
+  color: var(--sc-text);
+  padding: 10px;
+}
+
+.article-entry details .detail-content {
+  background: var(--color-wrap);
+}
+
+/* ==============================
+   3. 高亮文字
+   ============================== */
+
+.article-entry mark {
+  background: linear-gradient(
+    transparent 45%,
+    rgba(167,155,224,.40) 45%
+  );
+  color: inherit;
+  padding: 0 3px;
+}
+
+.article-entry .star-text {
+  color: var(--sc-accent);
+  font-weight: bold;
+}
+
+.article-entry .star-note {
+  display: block;
+  color: var(--sc-accent);
+  font-size: 12px;
+  font-style: italic;
+  margin: 8px 0;
+}
+
+/* ==============================
+   4. 多列卡片
+   ============================== */
+
+.article-entry .star-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.article-entry .star-card {
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    var(--color-wrap),
+    var(--sc-bg)
+  );
+  border: 1px solid var(--sc-border);
+  border-radius: 14px;
+  box-shadow: var(--sc-shadow);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.article-entry .star-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(129,118,198,.28);
+}
+
+.article-entry .star-card strong {
+  display: block;
+  color: var(--sc-text);
+  font-size: 17px;
+}
+
+.article-entry .star-card small {
+  display: block;
+  margin-top: 8px;
+  opacity: .75;
+}
+
+.article-entry .star-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+/* ==============================
+   5. 时间轴
+   ============================== */
+
+.article-entry .star-timeline {
+  border-left: 2px solid var(--sc-accent);
+  margin: 28px 0 28px 10px;
+  padding-left: 24px;
+}
+
+.article-entry .star-event {
+  position: relative;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background: var(--sc-bg);
+  border-radius: 12px;
+  box-shadow: var(--sc-shadow);
+}
+
+.article-entry .star-event::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sc-accent);
+  box-shadow: 0 0 10px var(--sc-accent);
+}
+
+.article-entry .star-event time {
+  display: block;
+  color: var(--sc-accent);
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* ==============================
+   6. 链接与下载卡片
+   ============================== */
+
+.article-entry a.star-link {
+  display: block;
+  padding: 18px 22px;
+  margin: 20px 0;
+  background: var(--sc-bg);
+  border: 1px solid var(--sc-border);
+  border-radius: 14px;
+  box-shadow: var(--sc-shadow);
+  color: var(--sc-text);
+  text-decoration: none;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.article-entry a.star-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(129,118,198,.28);
+}
+
+.article-entry a.star-link small {
+  display: block;
+  margin-top: 6px;
+  opacity: .7;
+}
+
+/* ==============================
+   7. 图片备注
+   ============================== */
+
+.article-entry .star-caption {
+  text-align: center;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--sc-accent);
+  margin-top: 8px;
+}
+
+/* 手机端适配 */
+
+@media (max-width: 600px) {
+  .article-entry .star-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-entry .star-card {
+    padding: 16px;
+  }
+}
+
+/* 尊重系统减少动画设置 */
+
+@media (prefers-reduced-motion: reduce) {
+  .article-entry .star-card,
+  .article-entry .star-link {
+    transition: none;
+  }
+
+  .article-entry .star-card:hover,
+  .article-entry .star-link:hover {
+    transform: none;
+  }
+}

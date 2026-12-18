@@ -673,6 +673,7 @@ injector:
   head_end: |
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preload" as="image" href="/live2d/firefly/Textures_0_0.webp">
+    <link rel="stylesheet" href="/css/star-components.css">
     <style>
       /* 星空紫主题配色 */
       :root {
@@ -1077,7 +1078,7 @@ injector:
         .about-title {
           font-size: 24px;
         }
-      }
+      }  
     </style>
   body_begin:
   body_end: |
