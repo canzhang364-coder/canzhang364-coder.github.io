@@ -810,6 +810,94 @@ injector:
       .article-inner {
         box-shadow: 0 4px 24px var(--star-shadow);
       }
+          /* 全站星空紫投影 */
+      :root {
+        --color-hover-shadow: rgba(129, 118, 198, 0.25);
+        --color-meta-shadow: rgba(129, 118, 198, 0.18);
+
+        --shadow-card:
+          0 4px 24px rgba(129, 118, 198, 0.22),
+          0 0 8px rgba(167, 155, 224, 0.12);
+
+        --shadow-card-hover:
+          0 6px 28px rgba(129, 118, 198, 0.32),
+          0 0 12px rgba(167, 155, 224, 0.20);
+
+        --shadow-meta:
+          0 2px 10px rgba(129, 118, 198, 0.20);
+      }
+
+      /* 深色模式投影 */
+      :root[data-theme="dark"] {
+        --color-hover-shadow: rgba(129, 118, 198, 0.18);
+        --color-meta-shadow: rgba(129, 118, 198, 0.15);
+
+        --shadow-card:
+          0 4px 24px rgba(129, 118, 198, 0.16),
+          0 0 8px rgba(167, 155, 224, 0.10);
+
+        --shadow-card-hover:
+          0 6px 28px rgba(129, 118, 198, 0.26),
+          0 0 12px rgba(167, 155, 224, 0.16);
+      }
+
+      /* 全站主要卡片 */
+      .article-inner,
+      .post-wrap,
+      .sidebar-wrap,
+      .widget-wrap,
+      .archives-outer-wrap,
+      .friend-item-wrap,
+      .post-link-card,
+      #comments,
+      #page-nav,
+      .article-entry .highlight {
+        box-shadow: var(--shadow-card);
+      }
+
+      /* 鼠标悬停时增强柔光 */
+      .post-wrap:hover,
+      .sidebar-wrap:hover,
+      .friend-item-wrap:hover,
+      .post-link-card:hover,
+      .article-entry .highlight:hover {
+        box-shadow: var(--shadow-card-hover);
+      }
+
+      /* 日期、分类及标签 */
+      .article-date-link,
+      .article-tag-list-item,
+      .article-category-link,
+      .archives-tag-list-item,
+      .archives-category-list-item {
+        box-shadow: var(--shadow-meta);
+      }
+
+      /* 头像紫色光晕 */
+      .sidebar-author img {
+        box-shadow:
+          0 0 18px 4px rgba(129, 118, 198, 0.35),
+          0 0 30px rgba(167, 155, 224, 0.20);
+      }
+
+      /* 侧边栏按钮投影 */
+      .sidebar-menu-link-wrap {
+        box-shadow:
+          0 0 8px rgba(129, 118, 198, 0.20),
+          inset 0 0 6px rgba(167, 155, 224, 0.10);
+      }
+
+      /* 选中按钮增强光晕 */
+      .sidebar-menu-link-wrap.link-active {
+        box-shadow:
+          0 0 14px rgba(129, 118, 198, 0.40),
+          0 4px 12px rgba(129, 118, 198, 0.22);
+      }
+
+      /* 顶部导航栏柔光 */
+      #header-nav {
+        box-shadow: 0 4px 18px var(--color-hover-shadow);
+      }
     </style>
   body_begin:
   body_end: |
