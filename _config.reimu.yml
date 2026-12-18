@@ -670,7 +670,7 @@ share:
 # a very simple alternative for https://hexo.io/api/injector
 injector:
   head_begin:
-   head_end: |
+  head_end: |
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preload" as="image" href="/live2d/firefly/Textures_0_0.webp">
     <style>
@@ -810,7 +810,6 @@ injector:
       .article-inner {
         box-shadow: 0 4px 24px var(--star-shadow);
       }
-    </style>
     </style>
   body_begin:
   body_end: |
