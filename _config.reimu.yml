@@ -898,6 +898,186 @@ injector:
       #header-nav {
         box-shadow: 0 4px 18px var(--color-hover-shadow);
       }
+          /* ==================== */
+      /* About 关于页面美化 */
+      /* ==================== */
+
+      .about-page {
+        --about-accent: var(--red-1);
+        --about-bg: color-mix(in srgb, var(--color-wrap) 94%, var(--red-2));
+        --about-border: color-mix(in srgb, var(--red-2) 25%, transparent);
+        --about-shadow: 0 6px 22px rgba(129,118,198,0.16);
+        padding: 8px 12px 24px;
+        line-height: 1.9;
+      }
+
+      /* 章节标题 */
+      .about-heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 36px 0 24px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--about-border);
+      }
+
+      /* 章节编号 */
+      .about-number {
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: var(--about-bg);
+        color: var(--about-accent);
+        border: 1px solid var(--about-border);
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+
+      /* 英文小标题 */
+      .about-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: 600;
+        color: var(--red-2);
+      }
+
+      /* 中文大标题 */
+      .about-title {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--about-accent);
+      }
+
+      /* 个人介绍卡片 */
+      .about-profile {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 24px;
+        margin: 24px 0;
+        border-radius: 18px;
+        border: 1px solid var(--about-border);
+        background: linear-gradient(
+          120deg,
+          var(--color-wrap),
+          var(--about-bg)
+        );
+        box-shadow: var(--about-shadow);
+      }
+
+      /* 个人介绍头像 */
+      .about-profile img {
+        width: 96px;
+        height: 96px;
+        flex-shrink: 0;
+        object-fit: cover;
+        border-radius: 50%;
+        margin: 0;
+        opacity: 1;
+        border: 3px solid var(--color-wrap);
+        box-shadow: 0 0 20px rgba(129,118,198,0.4);
+      }
+
+      /* 昵称 */
+      .about-name {
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--about-accent);
+      }
+
+      /* 英文斜体介绍 */
+      .about-subtitle {
+        font-size: 14px;
+        font-style: italic;
+        color: var(--red-2);
+        margin-top: 6px;
+      }
+
+      /* 兴趣方块布局 */
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin: 24px 0;
+      }
+
+      /* 单个兴趣方块 */
+      .about-card {
+        padding: 20px 16px;
+        border-radius: 14px;
+        background: var(--about-bg);
+        border: 1px solid var(--about-border);
+        box-shadow: var(--about-shadow);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .about-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(129,118,198,0.28);
+      }
+
+      .about-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+
+      .about-card strong {
+        display: block;
+        font-size: 17px;
+        color: var(--about-accent);
+      }
+
+      .about-card small {
+        display: block;
+        margin-top: 5px;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+
+      /* 备注与寄语卡片 */
+      .about-note {
+        margin: 24px 0;
+        padding: 18px 22px;
+        border-left: 4px solid var(--red-2);
+        border-radius: 10px;
+        background: var(--about-bg);
+        box-shadow: var(--about-shadow);
+      }
+
+      .about-note p {
+        margin: 8px 0 0;
+      }
+
+      /* 正文粗体强调 */
+      .about-page strong {
+        color: var(--about-accent);
+      }
+
+      /* 手机端自动适配 */
+      @media (max-width: 767px) {
+        .about-page {
+          padding: 4px 0 16px;
+        }
+
+        .about-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .about-profile {
+          flex-direction: column;
+          text-align: center;
+          padding: 20px 12px;
+        }
+
+        .about-name {
+          font-size: 20px;
+        }
+
+        .about-title {
+          font-size: 24px;
+        }
+      }
     </style>
   body_begin:
   body_end: |
