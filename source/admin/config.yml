@@ -68,3 +68,30 @@ collections:
         label: 正文内容
         widget: richtext
         format: markdown
+
+  - name: album_management
+    label: 相册管理
+    media_folder: /source/images/album
+    public_folder: /images/album
+    files:
+      - name: album
+        label: 管理照片
+        file: source/_data/album.json
+        fields:
+          - name: photos
+            label: 照片列表
+            widget: list
+            required: false
+            fields:
+              - name: image
+                label: 上传照片
+                widget: image
+              - name: caption
+                label: 照片说明
+                widget: string
+                required: false
+              - name: category
+                label: 照片分类
+                widget: string
+                default: 校园生活
+                required: false
