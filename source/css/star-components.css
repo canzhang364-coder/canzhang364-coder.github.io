@@ -304,3 +304,10 @@
 .article-copyright-bg {
   opacity: 0.12 !important;
 }
+
+/* 搜索框背景人物 */
+.site-search .reimu-bg {
+    content: url("/images/search-character.png");
+    object-fit: contain;
+    opacity: 0.2;
+}
