@@ -308,6 +308,19 @@
 /* 搜索框背景人物 */
 .site-search .reimu-bg {
     content: url("/images/search-character.png");
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: auto;
+    height: 80%;
+    max-height: 280px;
+    max-width: 45%;
+
     object-fit: contain;
+    object-position: right bottom;
+
     opacity: 0.2;
+    pointer-events: none;
 }
