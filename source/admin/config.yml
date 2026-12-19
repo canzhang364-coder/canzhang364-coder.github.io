@@ -95,3 +95,4 @@ collections:
                 widget: string
                 default: 校园生活
                 required: false
+              
