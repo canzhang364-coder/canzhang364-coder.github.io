@@ -257,3 +257,31 @@
     transform: none;
   }
 }
+
+/* ==============================
+   手机端侧边栏滚动修复
+   ============================== */
+
+#mobile-nav {
+  height: 100%;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+#mobile-nav .sidebar-wrap {
+  max-height: none;
+  justify-content: flex-start;
+}
+
+#mobile-nav .sidebar-common-sidebar {
+  flex: none;
+  overflow: visible;
+}
+
+/* 保留文章目录的高度限制 */
+#mobile-nav .sidebar-wrap:has(> .sidebar-toc-sidebar:not(.hidden)) {
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+}
