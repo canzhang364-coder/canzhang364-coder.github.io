@@ -285,3 +285,22 @@
   max-height: calc(100vh - 100px);
   max-height: calc(100dvh - 100px);
 }
+
+/* 星空紫文章版权声明 */
+.article-footer .article-copyright {
+  background: var(--star-code-bg);
+  border-left: 4px solid var(--star-primary);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 4px 18px var(--star-shadow);
+  margin: 24px 0;
+}
+
+.article-copyright strong,
+.article-copyright a {
+  color: var(--star-primary);
+}
+
+.article-copyright-bg {
+  opacity: 0.12 !important;
+}
