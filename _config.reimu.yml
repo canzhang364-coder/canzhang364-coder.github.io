@@ -30,6 +30,10 @@ menu:
   - name: 资料库
     url: /resources/
     icon:
+  - name: 相册
+    url: /album/
+    icon:
+
 
 # friend links
 friends:
