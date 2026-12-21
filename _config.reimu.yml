@@ -1133,6 +1133,8 @@ injector:
 
           app.view.style.cssText = `position:fixed;right:0;bottom:0;z-index:999;width:${width}px;height:${height}px;`;
 
+          // The transparent part of the fixed canvas must not block page links.
+          app.view.style.pointerEvents = 'none';
           document.body.appendChild(app.view);
         } catch (error) {
           console.error('流萤加载失败:', error);

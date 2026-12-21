@@ -107,7 +107,15 @@ async function render(){
  const grid=el('div','st-metrics');
  function metric(k,v){let cell=el('div');cell.append(el('small','',k),el('strong','',v));grid.append(cell);return cell}
  if(board){board.replaceChildren();board.append(grid);metric('公开文章',s.dates.length);metric('相册照片',s.photos)}
- else {const card=el('section','st-mini');card.append(el('strong','','站点信息'),grid,link('/statistics/','查看详细统计 →'));side.after(card)}
+ else {
+   const card = el('section', 'st-mini');
+   const header = el('div', 'st-mini-header');
+   header.append(el('strong', '', '站点信息'), link('/statistics/', '详细统计 →'));
+   const historyLink = link('/history/', '查看建站日志 →');
+   historyLink.className = 'st-mini-history';
+   card.append(header, grid, historyLink);
+   side.after(card);
+ }
  if(Number.isFinite(days))metric('已运行',days+' 天');
  metric('文章字数（约）',s.words.toLocaleString('zh-CN'));
  if(s.latest)metric('文章或日志更新',s.latest);

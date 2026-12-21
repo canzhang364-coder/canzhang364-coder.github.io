@@ -4,17 +4,24 @@
 .st-dropdown{position:fixed;z-index:9998;width:146px;background:var(--paper);padding:6px;box-sizing:border-box;border-radius:14px;box-shadow:0 6px 26px #27194e26}
 .st-dropdown a,.st-mini a{display:block;padding:10px;text-align:center;color:var(--ink);border-radius:9px;text-decoration:none}
 .st-dropdown a:hover,.st-dropdown a:focus,.st-mini a:hover{background:var(--wash)}
-.st-mini{margin:18px 0;padding:18px;border-radius:16px;background:var(--paper);box-shadow:0 4px 18px #57407c16;text-align:center}
+.st-mini{position:relative;isolation:isolate;margin:18px 0;padding:8px 18px 12px;border-radius:16px;background:var(--paper);box-shadow:0 4px 18px #57407c16;text-align:center}
+.st-mini-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.st-mini-header a{position:relative;z-index:1;display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;font-size:14px;margin-right:-8px}
+/* Stretch the history link to the card edges. Only the statistics link sits above it. */
+.st-mini .st-mini-history{position:static;min-height:24px;line-height:24px}
+.st-mini-history::after{content:"";position:absolute;inset:0;border-radius:16px;cursor:pointer}
+.st-mini-history:focus-visible::after{outline:2px solid var(--ink);outline-offset:3px}
+.st-mini a:focus-visible{background:var(--wash)}
 .st-page .st-log{list-style:none!important;padding:0 0 0 23px;margin:28px 0 0 10px;border-left:2px solid var(--wash)}
 .st-page .st-log li{position:relative;list-style:none;padding:0 0 18px}
 .st-page .st-log li:before{position:absolute;content:'';left:-30px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--wash)}
-.st-log time,.st-mini>strong,.st-metrics strong{color:var(--ink);font-weight:bold;font-variant-numeric:tabular-nums}
+.st-log time,.st-mini-header strong,.st-metrics strong{color:var(--ink);font-weight:bold;font-variant-numeric:tabular-nums}
 .st-log b,.st-cloud span{background:var(--wash);color:var(--ink);padding:4px 10px;border-radius:10px;font-size:13px;margin-left:12px}
 .st-log p{white-space:pre-wrap;overflow-wrap:anywhere}
 .st-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:10px;margin:18px 0}
 .st-metrics>div{display:grid;gap:5px;padding:14px;background:var(--wash);border-radius:12px}
 .st-metrics strong{font-size:19px}
-.st-mini .st-metrics{display:block;margin:10px 0}
+.st-mini .st-metrics{display:block;margin:4px 0 10px}
 .st-mini .st-metrics>div{display:flex;justify-content:space-between;align-items:center;background:none;padding:5px 0;flex-wrap:wrap}
 .st-mini .st-metrics strong{font-size:13px}
 .st-month{display:flex;align-items:flex-end;gap:4px;justify-content:space-between;overflow:auto}
