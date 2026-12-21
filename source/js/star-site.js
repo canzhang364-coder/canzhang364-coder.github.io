@@ -14,9 +14,37 @@ if(nav){
  items.forEach(i=>menu.append(link(...i)));document.body.append(menu);old.replaceWith(b);
  if(key==='/archives'){find('/categories')?.remove();find('/tags')?.remove()}
  if(key==='/about')nav.insertBefore(b,$('#main-nav-toggle'));
- function place(){const r=b.getBoundingClientRect();menu.style.top=r.bottom+'px';menu.style.left=Math.max(6,Math.min(innerWidth-152,r.left+r.width/2-73))+'px'}
- b.onclick=()=>{let opened=current?.b===b;close();if(!opened){menu.hidden=false;place();current={b,menu};b.setAttribute('aria-expanded','true');menu.firstChild.focus({preventScroll:true})}};
- b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();if(menu.hidden)b.click()}};
+ function openMenu() {
+   close();
+   menu.hidden=false;
+   current={b,menu};
+   b.setAttribute('aria-expanded','true');
+   const rect=b.getBoundingClientRect();
+   const width=menu.offsetWidth;
+   const center=rect.left+rect.width/2;
+   const left=Math.max(8,Math.min(innerWidth-width-8,center-width/2));
+   menu.style.left=left+'px';
+   menu.style.top=(rect.bottom+9)+'px';
+   menu.style.setProperty('--tip',(center-left)+'px');
+ }
+ b.onclick=event=>{
+   if(current?.b===b){close();return}
+   openMenu();
+   if(event.detail===0)menu.firstElementChild.focus({preventScroll:true});
+ };
+ b.onkeydown=e=>{
+   if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+   e.preventDefault();
+   if(current?.b!==b)openMenu();
+   (e.key==='ArrowDown'?menu.firstElementChild:menu.lastElementChild).focus();
+ };
+ menu.onkeydown=e=>{
+   if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+   e.preventDefault();
+   const step=e.key==='ArrowDown'?1:-1;
+   const index=[...menu.children].indexOf(document.activeElement);
+   menu.children[(index+step+menu.children.length)%menu.children.length].focus();
+ };
  }
  const album=find('/album'),friend=find('/friend'),resources=find('/resources');
  if(album&&friend&&resources){nav.insertBefore(album,friend);nav.insertBefore(resources,friend)}
@@ -34,6 +62,8 @@ const icons = {
   '/album': 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z M3 17l5-5 4 4 4-5 5 5 M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
   '/resources': 'M3 19V5h7l2 3h9v11Z M7 12h10 M7 15h6',
   '/friend': 'M9 15l6-6 M10 7l2-2a5 5 0 0 1 7 7l-2 2 M14 17l-2 2a5 5 0 0 1-7-7l2-2',
+  '/history': 'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l4 2',
+  '/statistics': 'M4 20h16 M6 16v-5 M12 16V4 M18 16V8',
   '/about': 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 6 0 0 1 16 0'
 };
 function menuIcon(key) {
@@ -75,6 +105,10 @@ function aboutGroup() {
   }));
   return group;
 }
+document.querySelectorAll('.st-dropdown a').forEach(a=>{
+  a.prepend(menuIcon(route(a)));
+  markCurrent(a);
+});
 const order = Object.keys(icons);
 document.querySelectorAll('#mobile-nav .sidebar-menu, #sidebar .sidebar-menu').forEach(menu => {
   const mobile = !!menu.closest('#mobile-nav');
@@ -109,11 +143,13 @@ async function render(){
  if(board){board.replaceChildren();board.append(grid);metric('公开文章',s.dates.length);metric('相册照片',s.photos)}
  else {
    const card = el('section', 'st-mini');
-   const header = el('div', 'st-mini-header');
-   header.append(el('strong', '', '站点信息'), link('/statistics/', '详细统计 →'));
-   const historyLink = link('/history/', '查看建站日志 →');
+   const historyLink = link('/history/', '');
    historyLink.className = 'st-mini-history';
-   card.append(header, grid, historyLink);
+   historyLink.setAttribute('aria-label','查看建站日志');
+   historyLink.append(el('strong','','站点信息'),grid,el('span','','查看建站日志 →'));
+   const statsLink = link('/statistics/', '详细统计 →');
+   statsLink.className = 'st-mini-stats';
+   card.append(historyLink,statsLink);
    side.after(card);
  }
  if(Number.isFinite(days))metric('已运行',days+' 天');

@@ -1,27 +1,89 @@
 .st-page,.st-mini,.st-dropdown{--ink:var(--red-1,#7160b1);--wash:rgba(136,112,200,.1);--paper:var(--color-wrap,#fff)}
 #main-nav button.st-toggle{align-items:center;font:inherit;background:none;border:0;cursor:pointer;color:inherit}
-.st-toggle:after{content:'▾';font-size:11px;margin-left:4px}
-.st-dropdown{position:fixed;z-index:9998;width:146px;background:var(--paper);padding:6px;box-sizing:border-box;border-radius:14px;box-shadow:0 6px 26px #27194e26}
-.st-dropdown a,.st-mini a{display:block;padding:10px;text-align:center;color:var(--ink);border-radius:9px;text-decoration:none}
-.st-dropdown a:hover,.st-dropdown a:focus,.st-mini a:hover{background:var(--wash)}
-.st-mini{position:relative;isolation:isolate;margin:18px 0;padding:8px 18px 12px;border-radius:16px;background:var(--paper);box-shadow:0 4px 18px #57407c16;text-align:center}
-.st-mini-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.st-mini-header a{position:relative;z-index:1;display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;font-size:14px;margin-right:-8px}
-/* Stretch the history link to the card edges. Only the statistics link sits above it. */
-.st-mini .st-mini-history{position:static;min-height:24px;line-height:24px}
-.st-mini-history::after{content:"";position:absolute;inset:0;border-radius:16px;cursor:pointer}
-.st-mini-history:focus-visible::after{outline:2px solid var(--ink);outline-offset:3px}
-.st-mini a:focus-visible{background:var(--wash)}
+/* The canvas never intercepts links, including after a renderer resize. */
+#star-companion {
+  position:fixed; bottom:0; right:0; z-index:998;
+  width:210px!important; height:164px!important;
+  pointer-events:none!important; transition:opacity .18s;
+}
+@media (max-width:767px) {
+  #star-companion { width:126px!important; height:98.4px!important; }
+}
+body:has(.st-mini:hover,.st-mini:focus-within) #star-companion { opacity:.16; }
+body:has(#star-companion) .sidebar-top { bottom:174px; }
+@media (max-width:767px) {
+  body:has(#star-companion) .sidebar-top { bottom:110px; }
+}
+.sidebar-top:is([style*="opacity: 0;"],[style*="opacity:0;"]) { pointer-events:none; }
+
+@media (min-width:960px) {
+  body:has(.st-mini) .sidebar-top { left:16px; right:auto; bottom:24px; }
+}
+
+/* Desktop disclosures */
+#main-nav .st-toggle::after {
+  content:""; width:6px; height:6px; margin:-3px 6px 0 0;
+  border:solid var(--red-1,#6357ae); border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg); transition:transform .18s;
+}
+#main-nav .st-toggle[aria-expanded="true"]::after { transform:translateY(3px) rotate(225deg); }
+.st-dropdown {
+  position:fixed; z-index:9998; width:min(174px,calc(100vw - 16px));
+  box-sizing:border-box; padding:7px; border-radius:16px;
+  border:1px solid rgba(152,136,219,.28);
+  background:var(--paper); background:color-mix(in srgb,var(--paper) 93%,transparent);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 12px 34px #24195426,0 2px 6px #4332710d;
+  transform-origin:var(--tip,50%) top;
+}
+.st-dropdown[hidden] { display:none; }
+.st-dropdown::before {
+  content:""; position:absolute; left:var(--tip,50%); top:-5px;
+  width:8px; height:8px; background:var(--paper);
+  border:solid rgba(152,136,219,.25); border-width:1px 0 0 1px;
+  transform:translateX(-50%) rotate(45deg); pointer-events:none;
+}
+.st-dropdown a {
+  display:flex; align-items:center; gap:12px; padding:0 14px; min-height:42px;
+  border-radius:10px; font-size:14px; letter-spacing:.04em;
+  color:var(--grey-7,#443b65); text-decoration:none;
+  transition:background-color .16s,color .16s;
+}
+.st-dropdown .st-icon {
+  width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.7;
+  stroke-linejoin:round;stroke-linecap:round;pointer-events:none;
+}
+.st-dropdown a:is(:hover,:focus-visible,[aria-current]) { color:var(--ink);background:var(--wash); }
+.st-dropdown a[aria-current]::after {
+  content:"";margin-left:auto;width:5px;height:5px;border-radius:50%;background:currentColor;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .st-dropdown:not([hidden]) { animation:st-pop .16s ease-out; }
+  @keyframes st-pop { from { opacity:0;transform:translateY(-4px) scale(.98) } }
+}
+
+/* Two sibling links. The first fills the card, including all of its padding. */
+.st-mini { position:relative; margin:18px 0; border-radius:16px; background:var(--paper); box-shadow:0 4px 18px #57407c16; }
+.st-mini a { text-decoration:none; }
+.st-mini .st-mini-history { display:block; padding:18px 18px 12px; border-radius:inherit; color:inherit; }
+.st-mini-history > strong { display:block; padding-right:104px; text-align:left; }
+.st-mini-history > span { display:block; padding:10px 0; line-height:24px; color:var(--ink); text-align:center; border-radius:9px; }
+.st-mini .st-mini-stats {
+  position:absolute; z-index:1; top:6px; right:8px; padding:0 10px; line-height:44px;
+  border-radius:10px; color:var(--ink); font-size:14px;
+}
+.st-mini-history:hover > span,.st-mini-stats:hover { background:var(--wash); }
+.st-mini a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .st-page .st-log{list-style:none!important;padding:0 0 0 23px;margin:28px 0 0 10px;border-left:2px solid var(--wash)}
 .st-page .st-log li{position:relative;list-style:none;padding:0 0 18px}
 .st-page .st-log li:before{position:absolute;content:'';left:-30px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--wash)}
-.st-log time,.st-mini-header strong,.st-metrics strong{color:var(--ink);font-weight:bold;font-variant-numeric:tabular-nums}
+.st-log time,.st-mini-history > strong,.st-metrics strong{color:var(--ink);font-weight:bold;font-variant-numeric:tabular-nums}
 .st-log b,.st-cloud span{background:var(--wash);color:var(--ink);padding:4px 10px;border-radius:10px;font-size:13px;margin-left:12px}
 .st-log p{white-space:pre-wrap;overflow-wrap:anywhere}
 .st-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:10px;margin:18px 0}
 .st-metrics>div{display:grid;gap:5px;padding:14px;background:var(--wash);border-radius:12px}
 .st-metrics strong{font-size:19px}
-.st-mini .st-metrics{display:block;margin:4px 0 10px}
+.st-mini .st-metrics{display:block;margin:12px 0 10px}
 .st-mini .st-metrics>div{display:flex;justify-content:space-between;align-items:center;background:none;padding:5px 0;flex-wrap:wrap}
 .st-mini .st-metrics strong{font-size:13px}
 .st-month{display:flex;align-items:flex-end;gap:4px;justify-content:space-between;overflow:auto}

@@ -1102,8 +1102,8 @@ injector:
             core.Memory.initializeAmountOfMemory = () => {};
           }
 
-          const width = window.innerWidth < 768 ? 150 : 250;
-          const height = window.innerWidth < 768 ? 200 : 320;
+          const width = 210;
+          const height = 164;
 
           
           const app = new PIXI.Application({
@@ -1124,16 +1124,16 @@ injector:
 
           model.scale.set(Math.min(
             width / model.width,
-            height / model.height
+            (width * 320 / 250) / model.height
           ));
 
           model.anchor.set(0.5, 1);
           model.x = width / 2;
           model.y = height;
 
-          app.view.style.cssText = `position:fixed;right:0;bottom:0;z-index:999;width:${width}px;height:${height}px;`;
-
-          // The transparent part of the fixed canvas must not block page links.
+          // Keep the original fit ratio and bottom anchor, cropping empty space above.
+          app.view.id = 'star-companion';
+          app.view.setAttribute('aria-hidden', 'true');
           app.view.style.pointerEvents = 'none';
           document.body.appendChild(app.view);
         } catch (error) {
