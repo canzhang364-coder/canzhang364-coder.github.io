@@ -4,7 +4,8 @@ date: 2026-12-15 20:00:00
 comments: false
 ---
 
-<div class="about-page">
+<div class="about-page" id="about-me">
+  <link rel="stylesheet" href="/css/about-me.css?v=2">
   <div class="about-heading">
     <span class="about-number">01</span>
     <div>
@@ -14,14 +15,16 @@ comments: false
   </div>
   <div class="about-profile">
     <img src="/avatar/1.jpg" alt="头像">
+    <svg class="profile-stars" aria-hidden="true" viewBox="0 0 45 34"><path d="M13 7Q14 19 24 20Q14 21 13 33Q12 21 2 20Q12 19 13 7Z"/><path d="M35 0Q36 7 42 8Q36 9 35 16Q34 9 28 8Q34 7 35 0Z"/></svg>
     <div>
-      <div class="about-name">你好，我是小醉酩酊。</div>
+      <div class="about-name">你好，我是<span>小醉酩酊</span>。</div>
       <div class="about-subtitle">A little corner of my universe.</div>
     </div>
   </div>
-  <p>现就读于<strong>华中科技大学计算机科学与技术学院</strong>。</p>
-  <p>佛系，宅男。偶尔写写代码，偶尔记录生活。</p>
-  <p>很高兴你能来到这里。</p>
+<p>目前在武汉，就读于<strong>华中科技大学计算机科学与技术学院</strong>。</p>
+<p>有点佛系，也有点宅。平时喜欢打游戏、看动漫，偶尔出门打打羽毛球。</p>
+  <p>喜欢折腾一些看似无关紧要，却能让我开心很久的小东西。</p>
+<p>很高兴你能来到这里。</p>
   <div class="about-heading">
     <span class="about-number">02</span>
     <div>
@@ -68,12 +71,13 @@ comments: false
       <div class="about-title">关于本站</div>
     </div>
   </div>
-  <p>这是我的个人生活博客。</p>
-  <p>创建这个网站，是想给自己留一个可以记录生活的地方。</p>
-  <div class="about-note">
+<p>给自己留个地方，写写大学生活，放几张喜欢的照片，也记下那些终于弄懂的代码。</p>
+<p>有些事当时觉得再平常不过，过几年却怎么也想不起细节。我想趁还记得，把它们留在这里。以后再翻开，也能看看那时候的自己在想些什么。</p>
+  <div class="about-note site-intent">
     <div class="about-label">NOTE · 建站初衷</div>
     <p>记录成长，分享日常，收藏那些值得回忆的瞬间。</p>
   </div>
+  <a class="az-log" href="/history/">翻看建站日志 →</a>
   <div class="about-heading">
     <span class="about-number">04</span>
     <div>
@@ -83,9 +87,14 @@ comments: false
   </div>
   <p>希望能够一直保持好奇心，记录生活中的小美好。</p>
   <p>也希望多年以后再次打开这个网站，能够遇见曾经的自己。</p>
-  <div class="about-note">
-    <div class="about-label">MY MOTTO · 寄语</div>
-    <p><em>当你有机会做出选择时，不要让自己后悔。</em></p>
+  <div class="about-note motto">
+    <p><span aria-hidden="true">“</span><em><span>当你有机会做出选择时，</span><span>不要让自己后悔。</span></em><span aria-hidden="true">”</span></p>
   </div>
-  <p><strong>感谢你的到来！</strong></p>
+<div class="about-heading"><span class="about-number">05</span><div><div class="about-label">ELSEWHERE</div><div class="about-title">找到我</div></div></div>
+<div class="az-grid az-links">
+<a class="az-tile" href="https://github.com/canzhang364-coder"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-4c-5 1-4-3-6-3m12 7v-4q0-1-1-2c5-.5 8-4 5-9q1-2 0-4l-4 2q-3-1-6 0L5 2q-1 2 0 4c-3 5 0 8.5 5 9q-1 1-1 2"/></svg></i><div><b>GitHub</b><small>代码与项目</small></div><svg class="az-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+<a class="az-tile" href="https://space.bilibili.com/3707006791715357"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3v-8q0-3 3-3ZM7 2l4 5m6-5-4 5M8 12v3m8-3v3"/></svg></i><div><b>哔哩哔哩</b><small>我的个人空间</small></div><svg class="az-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+<div class="az-tile"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></i><div><b>武汉 · 中国</b><small>华中科技大学</small></div></div>
+</div>
+<div class="az-end"><span aria-hidden="true">✦</span><em>Among countless stars, our paths have crossed.<br>I'm glad you're here.</em><b>星海浩瀚，幸而相逢。</b></div>
 </div>
