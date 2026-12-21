@@ -25,8 +25,77 @@ if(nav){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current){const b=current.b;close();b.focus()}});
  window.addEventListener('resize',close);window.addEventListener('scroll',close);
 }
-document.querySelectorAll('.sidebar-menu').forEach(menu=>{
- const extra=el('div','st-extra');extra.append(link(...about[1]),link(...about[2]));menu.append(extra)
+// Reuse the theme's links and labels, including custom menu entries.
+const icons = {
+  '': 'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
+  '/archives': 'M3 4h18v5H3z M5 9v11h14V9 M10 13h4',
+  '/categories': 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  '/tags': 'M3 3h9l9 9-9 9-9-9Z M8 7a1 1 0 1 0 0 2 1 1 0 1 0 0-2',
+  '/album': 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Z M3 17l5-5 4 4 4-5 5 5 M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+  '/resources': 'M3 19V5h7l2 3h9v11Z M7 12h10 M7 15h6',
+  '/friend': 'M9 15l6-6 M10 7l2-2a5 5 0 0 1 7 7l-2 2 M14 17l-2 2a5 5 0 0 1-7-7l2-2',
+  '/about': 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 6 0 0 1 16 0'
+};
+function menuIcon(key) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  const path = document.createElementNS(ns, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'st-icon');
+  path.setAttribute('d', icons[key] || 'M12 3 21 12 12 21 3 12Z');
+  svg.append(path);
+  return svg;
+}
+const here = route(location);
+function markCurrent(a) {
+  const key = route(a);
+  if (key === here || (key && here.startsWith(key + '/'))) {
+    a.setAttribute('aria-current', key === here ? 'page' : 'location');
+    return true;
+  }
+  return false;
+}
+function aboutGroup() {
+  const group = el('details', 'st-about');
+  const title = el('summary', '', '关于');
+  title.prepend(menuIcon('/about'));
+  group.append(title);
+  for (const [url, label] of about) {
+    const a = link(url, label);
+    if (markCurrent(a)) group.open = true;
+    group.append(a);
+  }
+  // Keep all three links reachable even if the summary is at the bottom.
+  title.addEventListener('click', () => requestAnimationFrame(() => {
+    if (!group.open) return;
+    const drawer = group.closest('#mobile-nav');
+    const overflow = group.getBoundingClientRect().bottom - drawer.getBoundingClientRect().bottom;
+    if (overflow > 0) drawer.scrollTop += overflow + 72;
+  }));
+  return group;
+}
+const order = Object.keys(icons);
+document.querySelectorAll('#mobile-nav .sidebar-menu, #sidebar .sidebar-menu').forEach(menu => {
+  const mobile = !!menu.closest('#mobile-nav');
+  const rows = [];
+  for (const row of menu.querySelectorAll('.sidebar-menu-link-wrap')) {
+    const a = row.querySelector('a[href]');
+    if (!a) continue;
+    const key = a.origin === location.origin ? route(a) : null;
+    const index = order.indexOf(key);
+    if (mobile && key === '/about') {
+      row.remove();
+      continue;
+    }
+    if (key !== null && markCurrent(a)) row.classList.add('link-active');
+    if (mobile) row.prepend(menuIcon(key));
+    if (key === '/album') row.classList.add('st-section');
+    rows.push({row, index: index < 0 ? order.length : index});
+  }
+  rows.sort((a, b) => a.index - b.index);
+  menu.append(...rows.map(item => item.row));
+  if (mobile) menu.append(aboutGroup());
 });
 const board=$('#st-board'),side=/^\/(index\.html)?$/.test(location.pathname)&&$('#sidebar .sidebar-wrapper');
 if(!board&&!side)return;
