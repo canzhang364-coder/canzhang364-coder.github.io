@@ -29,3 +29,54 @@
 .st-legend{flex-direction:column;align-items:flex-start}
 .st-legend>div{padding-left:8px}
 .st-cloud span{margin:0}
+/* 手机抽屉：快捷入口与双列导航 */
+#mobile-nav .sidebar-menu {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  box-sizing:border-box;
+  padding:0 14px calc(92px + env(safe-area-inset-bottom,0px));
+  margin:14px auto 0;
+  flex:none;
+}
+#mobile-nav .sidebar-menu > .st-extra {
+  order:-1;
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:4px;
+}
+#mobile-nav .st-extra a,
+#mobile-nav .sidebar-menu .sidebar-menu-link-wrap {
+  box-sizing:border-box;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  min-height:46px;
+  border:1px solid var(--red-4,#ded9f4);
+  border-radius:12px;
+  padding:4px;
+}
+#mobile-nav .st-extra a {
+  color:var(--red-1,#6357ae);
+  background:rgba(136,112,200,.12);
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+}
+#mobile-nav .sidebar-menu .sidebar-menu-icon {display:none}
+#mobile-nav .sidebar-menu .sidebar-menu-link {
+  padding:0;
+  font-size:15px;
+  line-height:1.4;
+  letter-spacing:1px;
+}
+#mobile-nav .sidebar-menu a:focus-visible {outline:2px solid var(--red-1,#6357ae);outline-offset:2px}
+#mobile-nav .sidebar-menu .sidebar-menu-link-dummy {inset:0;border-radius:inherit}
+#mobile-nav .st-extra a:active {background:rgba(136,112,200,.24)}
+
