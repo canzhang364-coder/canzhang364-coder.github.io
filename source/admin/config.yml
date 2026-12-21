@@ -95,4 +95,21 @@ collections:
                 widget: string
                 default: 校园生活
                 required: false
-              
+
+  - name: blog_history
+    label: 建站日志
+    files:
+      - name: updates
+        label: 更新记录
+        file: source/_data/site_history.json
+        fields:
+          - {name: start, label: 建站日期, widget: datetime, time_format: false, format: YYYY-MM-DD}
+          - name: events
+            label: 日志
+            widget: list
+            required: false
+            summary: '{{fields.date}} · {{fields.kind}} · {{fields.note}}'
+            fields:
+              - {name: date, label: 日期, widget: datetime, time_format: false, format: YYYY-MM-DD, default: '{{now}}', input_timezone: Asia/Shanghai}
+              - {name: kind, label: 类型, widget: select, options: [建站, 新增, 优化, 修复, 随笔], default: 新增}
+              - {name: note, label: 更新内容, widget: text}
