@@ -1,6 +1,12 @@
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const day=d=>d?.clone?.().utcOffset(480).format('YYYY-MM-DD')||String(d||'').slice(0,10);
-hexo.extend.injector.register('head_end','<link rel="stylesheet" href="/css/star-site.css"><script defer src="/js/star-site.js"></script>');
+// A fresh URL for each changed asset, even when published under the same filename.
+const assetUrl = path => {
+ const bytes = require('node:fs').readFileSync(require('node:path').join(hexo.source_dir, path));
+ const version = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,12);
+ return '/' + path + '?v=' + version;
+};
+hexo.extend.injector.register('head_end','<link rel="stylesheet" href="'+assetUrl('css/star-site.css')+'"><script defer src="'+assetUrl('js/star-site.js')+'"></script>');
 hexo.extend.generator.register('star_site',function(locals){
  const data=hexo.locals.get('data'),history=data.site_history||{},events=[...(history.events||[])].sort((a,b)=>day(b.date).localeCompare(day(a.date)));
  const stats={start:day(history.start),photos:(data.album?.photos||[]).filter(i=>i.image).length,words:0,dates:[],cats:Object.create(null),tags:Object.create(null),latest:day(events[0]?.date)};

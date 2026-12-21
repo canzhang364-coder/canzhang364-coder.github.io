@@ -9,7 +9,17 @@ if(nav){
  const links=[...nav.querySelectorAll('a.main-nav-link-wrap')],find=p=>links.find(a=>route(a)===p);
  for(const [key,items] of [['/archives',archives],['/about',about]]){
  const old=find(key);if(!old)continue;
- const b=el('button',old.className+' st-toggle');b.type='button';b.append(...old.childNodes);b.setAttribute('aria-expanded','false');
+ const b=el('button',old.className+' st-toggle');b.type='button';b.append(...old.childNodes);
+ const ns='http://www.w3.org/2000/svg';
+ const arrow=document.createElementNS(ns,'svg');
+ arrow.setAttribute('viewBox','0 0 16 16');
+ arrow.setAttribute('aria-hidden','true');
+ arrow.setAttribute('class','st-chevron');
+ const line=document.createElementNS(ns,'path');
+ line.setAttribute('d','M3.5 6 8 10.5 12.5 6');
+ arrow.append(line);
+ b.append(arrow);
+ b.setAttribute('aria-expanded','false');
  const menu=el('div','st-dropdown');menu.hidden=true;menu.id='st-'+key.slice(1);b.setAttribute('aria-controls',menu.id);
  items.forEach(i=>menu.append(link(...i)));document.body.append(menu);old.replaceWith(b);
  if(key==='/archives'){find('/categories')?.remove();find('/tags')?.remove()}
@@ -27,12 +37,16 @@ if(nav){
    menu.style.top=(rect.bottom+9)+'px';
    menu.style.setProperty('--tip',(center-left)+'px');
  }
- b.onclick=event=>{
+ b.onclick=()=>{
    if(current?.b===b){close();return}
    openMenu();
-   if(event.detail===0)menu.firstElementChild.focus({preventScroll:true});
  };
  b.onkeydown=e=>{
+   if(e.key==='Tab' && !e.shiftKey && current?.b===b){
+     e.preventDefault();
+     menu.firstElementChild.focus();
+     return;
+   }
    if(!['ArrowDown','ArrowUp'].includes(e.key))return;
    e.preventDefault();
    if(current?.b!==b)openMenu();
