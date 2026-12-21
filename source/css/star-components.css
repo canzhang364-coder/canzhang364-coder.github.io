@@ -307,7 +307,7 @@
 
 /* 搜索框背景人物 */
 .site-search .reimu-bg {
-    content: url("/images/search-character.png");
+    content: normal;
 
     position: absolute;
     right: 0;

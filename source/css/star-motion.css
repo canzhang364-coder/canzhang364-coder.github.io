@@ -1,0 +1,10 @@
+/* Reimu's local aos.js applies these classes. Keep content visible if JS is late. */
+body [data-aos].aos-init { transition: opacity .38s ease, transform .38s ease; }
+body [data-aos="fade-up"].aos-init:not(.aos-animate) { transform:translateY(20px); }
+body [data-aos="slide-up"].aos-init:not(.aos-animate) { transform:translateY(12px); }
+body [data-aos="slide-down"].aos-init:not(.aos-animate) { transform:translateY(-12px); }
+body [data-aos="zoom-in"].aos-init:not(.aos-animate) { transform:scale(.97); }
+body [data-aos]:not(.aos-init), body [data-aos].aos-animate { transform:none; }
+@media (prefers-reduced-motion:reduce) {
+  body [data-aos].aos-init { transform:none!important; transition:none!important; }
+}
