@@ -208,13 +208,13 @@ body:has(#star-companion) .sidebar-top { bottom:174px; }
   border-color: var(--st-gold-line);
   box-shadow: 0 3px 10px rgba(81,69,141,.21);
 }
-#sidebar .st-menu-divider {
-  width: 62%;
-  max-width: 174px;
-  height: 12px;
-  margin: 0 auto;
+#sidebar .st-section { margin-top: 28px; }
+#sidebar .st-section::before {
+  content: "✦";
+  position: absolute;
+  inset: -23px 6% auto;
   color: var(--st-symbol);
-  font: 14px/12px Georgia,serif;
+  font: 14px/16px Georgia,serif;
   text-align: center;
   pointer-events: none;
   background:

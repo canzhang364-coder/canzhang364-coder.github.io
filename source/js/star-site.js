@@ -156,17 +156,7 @@ document.querySelectorAll('#mobile-nav .sidebar-menu, #sidebar .sidebar-menu').f
   }
   rows.sort((a, b) => a.index - b.index);
   menu.append(...rows.map(item => item.row));
-  if (mobile) {
-    menu.append(aboutGroup());
-  } else {
-    // Keep the divider outside the button's hover transform.
-    const album = menu.querySelector('.st-section');
-    if (album) {
-      const divider = el('div', 'st-menu-divider', '✦');
-      divider.setAttribute('aria-hidden', 'true');
-      album.before(divider);
-    }
-  }
+  if (mobile) menu.append(aboutGroup());
 });
 const board=$('#st-board'),side=/^\/(index\.html)?$/.test(location.pathname)&&$('#sidebar .sidebar-wrapper');
 if(!board&&!side)return;
