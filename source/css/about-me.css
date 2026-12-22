@@ -54,15 +54,17 @@
   #about-me .profile-stars {width:36px;top:12%;right:9%}
 }
 [data-theme="dark"] #about-me {
-  --gold-ink:#f2cf96;--gold-paper:#403528;--gold-edge:#594730;
+  --about-accent:#c8bcf6;--gold-ink:#f2cf96;--gold-paper:#403528;--gold-edge:#594730;
   --marker:rgba(222,177,107,.27);--glint:#f5d39f;
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]) #about-me {
-    --gold-ink:#f2cf96;--gold-paper:#403528;--gold-edge:#594730;
+    --about-accent:#c8bcf6;--gold-ink:#f2cf96;--gold-paper:#403528;--gold-edge:#594730;
     --marker:rgba(222,177,107,.27);--glint:#f5d39f;
   }
 }
+#about-me .about-label, #about-me .about-subtitle { color:var(--st-violet) }
+[data-theme="dark"] #about-me {color:#d2cfe2}
 #about-me .az-log {color:var(--about-accent);font-size:14px;font-weight:600}
 /* Notes share the same quiet background. */
 #about-me {
@@ -191,3 +193,34 @@
 }
 @media(max-width:350px){#about-me .az-end em{font-size:13px;letter-spacing:-.025em}}
 
+/* Decorative, non-interactive illustrations with one warm detail. */
+#about-me .about-icon {
+  display:block;
+  width:36px;
+  height:36px;
+  margin:4px 0 14px;
+  color:var(--st-violet);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#about-me .about-icon .gold { color:#c28f47; stroke:currentColor; }
+[data-theme="dark"] #about-me .about-icon .gold { color:var(--glint); }
+#about-me .about-card {
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  #about-me .about-card:hover {
+    border-color:var(--hover-frame);
+    box-shadow:0 9px 20px rgba(197,150,78,.16);
+  }
+}
+@media (hover:none), (prefers-reduced-motion:reduce) {
+  #about-me .about-card:hover {
+    transform:none;
+    transition:none;
+    box-shadow:var(--about-shadow);
+  }
+}

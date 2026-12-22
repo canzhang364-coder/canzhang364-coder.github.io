@@ -78,6 +78,7 @@ const icons = {
   '/friend': 'M9 15l6-6 M10 7l2-2a5 5 0 0 1 7 7l-2 2 M14 17l-2 2a5 5 0 0 1-7-7l2-2',
   '/history': 'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l4 2',
   '/statistics': 'M4 20h16 M6 16v-5 M12 16V4 M18 16V8',
+  '/message': 'M5 4h14q2 0 2 2v10q0 2-2 2H11l-6 4v-4q-2 0-2-2V6q0-2 2-2Z M7 9h10 M7 13h6',
   '/about': 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 6 0 0 1 16 0'
 };
 function menuIcon(key) {
@@ -123,7 +124,16 @@ document.querySelectorAll('.st-dropdown a').forEach(a=>{
   a.prepend(menuIcon(route(a)));
   markCurrent(a);
 });
-const order = Object.keys(icons);
+// Indicate the parent section without moving focus into its dropdown.
+nav?.querySelectorAll('.main-nav-link-wrap').forEach(item => {
+  if (item.matches('a')) {
+    if (item.origin === location.origin) markCurrent(item);
+  } else {
+    const menu = document.getElementById(item.getAttribute('aria-controls'));
+    if (menu?.querySelector('[aria-current]')) item.classList.add('st-current');
+  }
+});
+const order = Object.keys(icons).filter(key => key !== '/message');
 document.querySelectorAll('#mobile-nav .sidebar-menu, #sidebar .sidebar-menu').forEach(menu => {
   const mobile = !!menu.closest('#mobile-nav');
   const rows = [];
@@ -137,6 +147,9 @@ document.querySelectorAll('#mobile-nav .sidebar-menu, #sidebar .sidebar-menu').f
       continue;
     }
     if (key !== null && markCurrent(a)) row.classList.add('link-active');
+    if (!mobile && key === '/about' && document.querySelector('#st-about [aria-current]')) {
+      row.classList.add('link-active');
+    }
     if (mobile) row.prepend(menuIcon(key));
     if (key === '/album') row.classList.add('st-section');
     rows.push({row, index: index < 0 ? order.length : index});
