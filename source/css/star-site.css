@@ -470,3 +470,19 @@ body:has(#star-companion) .sidebar-top { bottom:174px; }
   color: #c7bdf1;
 }
 
+/* Reimu keeps the PhotoSwipe hit area still while only the photo lifts. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  article[id^="post-"] .article-entry a.article-gallery-item {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  article[id^="post-"] .article-entry a.article-gallery-item > img {
+    transition: opacity .3s, transform .24s ease-out, box-shadow .24s ease-out;
+  }
+  article[id^="post-"] .article-entry a.article-gallery-item:is(:hover, :focus-visible) > img {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(79, 62, 137, .18);
+  }
+}
